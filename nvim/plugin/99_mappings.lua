@@ -1,5 +1,5 @@
 -- Copy to primary selection on select
-Keys.map('v', '<LeftRelease>', '"*ygv')
+Keys.map('x', '<LeftRelease>', '"*ygv')
 
 -- Misc
 Keys.map('n', 'x', '"_x') -- Avoid 'x' copying to the register
@@ -7,8 +7,8 @@ Keys.map_leader('x', 'y', '"+y', 'Copy to the system clipboard')
 Keys.map_leader('n', 'y', '"+yy', 'Copy to the system clipboard')
 
 -- Moves lines
-Keys.map('v', 'K', ":m '<-2<CR>gv=gv")
-Keys.map('v', 'J', ":m '>+1<CR>gv=gv")
+Keys.map('x', 'K', ":m '<-2<CR>gv")
+Keys.map('x', 'J', ":m '>+1<CR>gv")
 
 -- Navigate wrapped lines (but moves real lines with relative number jumps, eg: 5j)
 Keys.map('n', 'k', "v:count == 0 ? 'gk' : 'k'", nil, { expr = true })
@@ -33,7 +33,7 @@ Keys.map('n', '<C-Right>', '<Cmd>vertical resize +2<CR>', 'Increase window width
 Keys.map({ 'i', 'n' }, '<esc>', '<Cmd>noh<CR><ESC>')
 
 -- Don't reset indent on '#', see :h smartindent
-Keys.map('i', '#', 'X#')
+Keys.map('i', '#', 'X<BS>#')
 
 -- buffers
 Keys.map_leader('n', '<TAB>', '<Cmd>bnext<CR>', 'Next buffer')

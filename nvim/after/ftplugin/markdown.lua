@@ -91,4 +91,4 @@ local function markdown_todo_toggle()
 end
 
 Keys.map_buffer('n', '<LocalLeader>c', markdown_insert_codeblock, 'Insert code block')
-Keys.map_buffer('n', 'tt', markdown_todo_toggle, 'Toggle checkbox')
+Keys.map_buffer('n', '<LocalLeader>t', markdown_todo_toggle, 'Toggle checkbox')

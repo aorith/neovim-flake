@@ -1,4 +1,9 @@
-require('mini.diff').setup({ view = { style = 'sign' } })
+require('mini.diff').setup({
+  view = {
+    style = 'sign',
+    signs = { add = '+', change = '~', delete = '<' },
+  },
+})
 
 local MiniGit = require('mini.git')
 MiniGit.setup({ command = { split = 'vertical' } })

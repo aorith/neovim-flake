@@ -75,15 +75,18 @@ NewAutocmd('ts-disable', nil, 'FileType', filetypes, function(ev)
 
   vim.treesitter.start(ev.buf)
 
-  -- Enable ts based folds. `vim.wo[0][0]` scopes them to this buffer, otherwise
-  -- they stay behind in the window when another buffer is loaded into it.
-  vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-  vim.wo[0][0].foldmethod = 'expr'
+  -- Enable ts based folds in the windows showing this buffer (not necessarily the
+  -- current one). `vim.wo[win][0]` scopes them to this buffer, otherwise they stay
+  -- behind in the window when another buffer is loaded into it.
+  for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
+    vim.wo[win][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+    vim.wo[win][0].foldmethod = 'expr'
+  end
 
   -- enable ts based indentation only for some fts
   if vim.tbl_contains({ 'python' }, ev.match) then
-    vim.b.did_indent = 1 -- prevent built-in indent scripts from loading
-    vim.bo.indentexpr = 'v:lua.require("nvim-treesitter").indentexpr()'
+    vim.b[ev.buf].did_indent = 1 -- prevent built-in indent scripts from loading
+    vim.bo[ev.buf].indentexpr ='v:lua.require("nvim-treesitter").indentexpr()'
   end
 end, 'Start tree-sitter')
 
