@@ -17,4 +17,4 @@ if not Config.on_nix then
   })
 end
 
-vim.cmd.colorscheme('catppuccin')
+vim.cmd.colorscheme('minischeme')
