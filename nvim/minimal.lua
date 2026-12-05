@@ -34,8 +34,14 @@ vim.keymap.set('!', '<F1>', '<nop>')
 vim.keymap.set('n', 'q', ':qa!<CR>')
 -- Copy to primary selection on select
 vim.keymap.set('v', '<LeftRelease>', '"*ygv')
-vim.keymap.set('v', '<leader>y', '"+y', { desc = 'Copy to the system clipboard' })
-vim.keymap.set('n', '<leader>y', '"+yy', { desc = 'Copy to the system clipboard' })
+
+vim.keymap.set('v', 'y', '"+y<cmd>qa<cr>')
+vim.keymap.set('n', 'y', '"+y<cmd>qa<cr>')
+
+-- Visual mode: copy selection and quit
+vim.keymap.set('v', '<leader>y', '"+y<cmd>qa<cr>', { desc = 'Copy selection and quit Neovim' })
+-- Normal mode: copy current line and quit
+vim.keymap.set('n', '<leader>y', '"+yy<cmd>qa<cr>', { desc = 'Copy line and quit Neovim' })
 
 vim.api.nvim_create_user_command('W', 'w', { bang = true })
 vim.api.nvim_create_user_command('Q', 'q', { bang = true })
