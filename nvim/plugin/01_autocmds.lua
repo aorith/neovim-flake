@@ -28,8 +28,8 @@ NewAutocmd('autoread-focus', nil, { 'FocusGained', 'TermClose', 'TermLeave' }, n
   if vim.bo.buftype ~= 'nofile' then vim.cmd('checktime') end
 end, 'Autoread on focus/terminal events')
 
--- Highlight on yank
-NewAutocmd('hl-yank', nil, 'TextYankPost', nil, function() vim.hl.on_yank() end, 'Highlight on yank')
+-- Highlight yanked and put text
+NewAutocmd('hl-op', nil, { 'TextYankPost', 'TextPutPost' }, nil, function() vim.hl.hl_op() end, 'Highlight yank/put')
 
 -- Re-equalize splits when the terminal is resized
 NewAutocmd('resize-splits', nil, 'VimResized', nil, function()
